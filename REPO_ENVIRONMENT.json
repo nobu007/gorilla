@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "languages": [
+    {
+      "name": "python",
+      "package_manager": "pip",
+      "markers": [
+        "gorilla/requirements.txt",
+        "openfunctions/requirements.txt",
+        "raft/requirements.txt",
+        "goex/requirements.txt",
+        "goex/setup.py",
+        "berkeley-function-call-leaderboard/pyproject.toml"
+      ],
+      "version_constraint": ">=3.10"
+    }
+  ],
+  "generated": {
+    "by": "repo-env-scan/v1",
+    "at": "2026-12-11",
+    "evidence": [
+      "gorilla/requirements.txt",
+      "openfunctions/requirements.txt",
+      "raft/requirements.txt",
+      "goex/requirements.txt",
+      "goex/setup.py",
+      "berkeley-function-call-leaderboard/pyproject.toml"
+    ]
+  }
+}
