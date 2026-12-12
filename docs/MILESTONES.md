@@ -1,6 +1,15 @@
 # MILESTONES — gorilla（実行用分解）
 
-正本: [PURPOSE.md](../PURPOSE.md)（大目標・非目標・成功条件） / [README.md](../README.md)（プロジェクト構成） / [LOOP.md](../LOOP.md)（bounded 実行規約）
+正本: [PURPOSE.md](../PURPOSE.md)（大目標・非目標・成功条件） / [README.md](../README.md)（プロジェクト構成） / [LOOP.md](../LOOP.md)（bounded 実行規約） / 長期計画: [PLAN.md](PLAN.md)（Plan ID 正本）
+
+## Plan ID と Work ID
+
+|Plan ID|計画ノード|Work IDs|
+|---|---|---|
+|GOR-P-001|[MS-001](#ms-001-文書整合の維持)（文書整合の維持）|GOR-W-001|
+|GOR-P-002|[MS-002](#ms-002-upstream-との差分管理)（upstream 差分管理）|なし（owner 判断待ち・ready Work 未登録）|
+
+canonical plan が適用される Work カードの `Plan Ref` はこの表の Plan ID を一つだけ指す。該当する計画がない Work は `Plan Ref: none (<理由>)` とする。
 
 ## MS-001: 文書整合の維持
 
@@ -23,6 +32,7 @@ Next: 同期方針の owner 判断を待つ。判断前に upstream への操作
 ### Work GOR-W-001
 Status: ready
 Milestone: MS-001（README リンク整合）
+Plan Ref: GOR-P-001
 Task: README.md のリポジトリ内リンクを実在ファイルと一致させる。`](...)` 形式のリンクのうち、先頭 `/` 付き（`/gorilla/inference`, `/data`, `/agent-arena/README.md` 等）は GitHub 上ではリポジトリルート基準で解決されるが相対パスとしては解決不能であり、`inference/README.md`（実体は `gorilla/inference/README.md`）と `apizoo/`（リポ内に実体なし・外部プロジェクト）はそもそも対象が存在しない。実在する追跡済みファイルへの相対リンクへ付け替えるか、外部実体を指すものは正しい外部 URL へ修正する。
 Acceptance: README.md 内の全てのリポジトリ内リンクが追跡済みファイルに解決すること（`grep -oE '\]\(([^)]+)\)' README.md` で列挙した非 http 相対パスを `git ls-files --error-unmatch` で全件確認）。`python3 tools/commit_guard.py` が exit 0 を返すこと。
 Evidence: 2026-12-11 実測で README.md のリポジトリ内リンク 18 件中 15 件が `git ls-files --error-unmatch` で解決不能（`/agent-arena/README.md`, `apizoo/`, `inference/README.md`, `/data` 等）。
