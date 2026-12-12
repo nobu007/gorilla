@@ -2,6 +2,7 @@
 
 対象repoは `gorilla` である。作業treeは実行基盤が割り当てたworktree/checkoutとし、共有checkoutの他writerの変更を壊さないこと。
 目的: [PURPOSE.md](../PURPOSE.md) — gorilla fork の健全な維持。
+対象ID: Plan GOR-P-001 → Work GOR-W-001（[GOAL.md](GOAL.md) の Next Action 参照先の現在の ready Work）。各 Work の `Plan Ref` で [PLAN.md](PLAN.md) の計画ノードへ戻る。対象作業と受入条件は [MILESTONES.md](MILESTONES.md) が正本。
 
 ## 任務・固定条件・権限
 
@@ -13,7 +14,7 @@
 ## 起動・再開
 
 1. 現在時刻と `git status`・HEAD・進行中変更を確認する。他担当の変更・index・未公開commitを保全する。
-2. GOAL.md の `## Next Action` が指す唯一の ready Work を MILESTONES.md で確認し、目的・今回の成果・受入条件・変更範囲・必要検証を確定する。完了済みの仕事を再生成しない。
+2. GOAL.md の `## Next Action` が指す唯一の ready Work を MILESTONES.md で確認し、その `Plan Ref` が PLAN.md の Plan ID に解決することを照合した上で、目的・今回の成果・受入条件・変更範囲・必要検証を確定する。完了済みの仕事を再生成しない。
 3. ready な作業が無ければ LOOP.md の候補順で次候補を1件選び、MILESTONES.md へ `Status: ready` の Work として登録して GOAL のポインタを移す。
 
 ## 検証
