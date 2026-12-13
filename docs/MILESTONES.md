@@ -31,9 +31,12 @@ Next: 同期方針の owner 判断を待つ。判断前に upstream への操作
 
 ### Work GOR-W-001
 Status: ready
-Milestone: MS-001（README リンク整合）
-Plan Ref: GOR-P-001
 Task: README.md のリポジトリ内リンクを実在ファイルと一致させる。`](...)` 形式のリンクのうち、先頭 `/` 付き（`/gorilla/inference`, `/data`, `/agent-arena/README.md` 等）は GitHub 上ではリポジトリルート基準で解決されるが相対パスとしては解決不能であり、`inference/README.md`（実体は `gorilla/inference/README.md`）と `apizoo/`（リポ内に実体なし・外部プロジェクト）はそもそも対象が存在しない。実在する追跡済みファイルへの相対リンクへ付け替えるか、外部実体を指すものは正しい外部 URL へ修正する。
 Acceptance: README.md 内の全てのリポジトリ内リンクが追跡済みファイルに解決すること（`grep -oE '\]\(([^)]+)\)' README.md` で列挙した非 http 相対パスを `git ls-files --error-unmatch` で全件確認）。`python3 tools/commit_guard.py` が exit 0 を返すこと。
+
+### GOR-W-001 補足
+
+Milestone: MS-001（README リンク整合）
+Plan Ref: GOR-P-001
 Evidence: 2026-12-11 実測で README.md のリポジトリ内リンク 18 件中 15 件が `git ls-files --error-unmatch` で解決不能（`/agent-arena/README.md`, `apizoo/`, `inference/README.md`, `/data` 等）。
 Depends: なし
