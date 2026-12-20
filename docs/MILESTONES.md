@@ -1,6 +1,6 @@
 # MILESTONES — gorilla（実行用分解）
 
-正本: [PURPOSE.md](../PURPOSE.md)（大目標・非目標・成功条件） / [README.md](../README.md)（プロジェクト構成） / [LOOP.md](../LOOP.md)（bounded 実行規約） / 長期計画: [PLAN.md](PLAN.md)（Plan ID 正本）
+正本: [PURPOSE.md](../PURPOSE.md)（大目標・非目標・成功条件） / [README.md](../README.md)（プロジェクト構成） / [LOOP.md](../LOOP.md)（bounded 実行規約） / 長期計画: [GOAL_LONG_TERM.md](GOAL_LONG_TERM.md)（Plan ID 正本） / 短期計画: [ORDER.md](../ORDER.md)
 
 ## Plan ID と Work ID
 
